@@ -52,7 +52,8 @@ Apply any applicable safety boundaries to the search and synthesis.
 1. Build concepts and synonyms from the user's topic, population, intervention
    and outcomes as applicable. Use the requested date interval, publication
    types, number of unique papers and output format. If omitted, use the past
-   five years, journal articles and reviews, up to 10 papers, and Markdown.
+   five years, journal articles and reviews, and up to 10 papers. Deliver a
+   Codex results page by default when page creation is available (see below).
    State defaults and any screening decisions. Fetch more candidates than the
    target count, and report a shortfall if eligible results run out.
 2. Prefer PubMed, Europe PMC and Crossref unless the user chooses other sources.
@@ -96,6 +97,33 @@ Apply any applicable safety boundaries to the search and synthesis.
    basis, study design and supported findings. Include executed queries and
    database coverage. Honor requested output formats such as Markdown, JSON,
    CSV, or Excel. Keep raw logs separate so the summary is easy to use.
+
+### Openable results page in Codex
+
+After screening and DOI verification, use Codex's Create Page capability to
+create a results page from the selected records. Do this in the same task
+without asking for download confirmation. Respect explicit requests for
+chat-only output or a different delivery format. When a user asks to view
+results already available in the task, reuse those records without rerunning
+the search.
+
+- Name the page after the user's topic and write the report in their language,
+  preserving original article titles. Include a short overview and one entry
+  per paper with title, authors, year, journal, DOI or stable source link,
+  study design, evidence basis, and supported findings. Include the actual
+  databases, date range, and any search limitations.
+- If the query combines themes, distinguish papers that directly address
+  both from evidence relevant to only one theme. For example, in a search
+  about rhinoconjunctivitis treatment and the microbiome, label intervention
+  findings and microbiome associations according to the study design.
+- After the page tool confirms creation, include its returned openable link
+  or page card in the chat. A workspace path or local HTML file does not
+  confirm that a page is visible in Codex. If Create Page is unavailable
+  or fails, present the results as Markdown in the chat and say so.
+- Keep the original audit log and any requested exports in a per-search
+  local folder. Include download links only for files the platform actually
+  makes available. Do not publish the page publicly, upload raw logs to it,
+  or commit generated files unless the user explicitly asks.
 
 ### Deduplication and Excel
 
